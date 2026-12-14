@@ -1,0 +1,442 @@
+/*! SIMA-UI 1.0.2 · 27.11.2026 · SIMA Sichere Maschinen und Anlagen OG
+ *
+ * Gemeinsame Stildatei aller SIMA-Apps – nur Erscheinungsbild, keine App-Logik.
+ * Wird UNVERÄNDERT eingebunden (Prüfsumme siehe claude/sima-erscheinungsbild.md).
+ * App-eigene Ergänzungen in einer zweiten Datei danach; sie überschreiben keine --sima-*-Werte
+ * und keine sima-*-Klasse.
+ *
+ * Warum: einheitliche Bedienung aller SIMA-Apps (EN ISO 9241-110:2020, Erwartungskonformität,
+ *        Erlernbarkeit); Bedienflächen ≥ 44 px und sichtbarer Fokus (WCAG 2.2, 2.5.8 und 2.4.7;
+ *        SIMA-Standard E1 und L); CI (Projektvorgabe 1).
+ * Referenz: SIMA APE 1.35.0 (Entscheidung J. Sinn 27.11.2026).
+ * 1.0.2: Raster brechen auch in schmalen Behältern auf eine Spalte um (minmax(min(…, 100 %), 1fr)); Formular und Listenzeilen
+ *        werden nie breiter als die Liste (lange Wörter brechen um) – gefunden im Darstellungstest von SIMA APE bei 320 px.
+ * 1.0.1: Knöpfe der Kopfleiste bis 900 px nur mit Symbol (vorher bis 620 px), damit der Titel am
+ *        Tablet hoch lesbar bleibt. Jeder Kopfleisten-Knopf braucht aria-label und title.
+ * Stand 1.0.0: alle Werte gegen den Quellcode von SIMA APE 1.35.0 abgeglichen (src/style.css,
+ *              src/extra.css); Abweichungen und Ergänzungen stehen in der Beschreibung, Abschnitt 6.
+ * Alle Klassen beginnen mit "sima-", damit sie nicht mit App-Klassen kollidieren.
+ *
+ * Inhalt: 1 Werte · 2 Grundlage · 3 Kopfleiste · 4 Statuszeile · 5 Knöpfe · 6 Text, Karten, Marken
+ *         7 Formular · 8 Auswahl · 9 Startseite, Kacheln · 10 Listen · 11 Schritte, Abschnitte
+ *         12 Tabellen · 13 Dialog, Menü · 14 Meldung, Fortschritt · 15 Hinweisband, Warum/Wo
+ *         16 Pflichtangaben · 17 Risikoklassen · 18 Hilfe · 19 Umbruchpunkte
+ */
+
+/* ---------- 1 Werte ---------- */
+:root {
+  /* Hausfarben */
+  --sima-blau-dunkel: #084890;
+  --sima-blau: #005898;
+  --sima-blau-hell: #0070A8;
+  --sima-orange: #F0A408;
+  --sima-rot: #E00000;
+  /* Ampel / Status */
+  --sima-ampel-rot: #E00000;
+  --sima-ampel-gelb: #F0A408;
+  --sima-ampel-gruen: #2C7A3D;
+  --sima-ampel-offen: #8A94A3;
+  --sima-gelb-flaeche: #FFF3D1;  --sima-gelb-text: #7A5600;
+  --sima-rot-flaeche: #FBE7E7;   --sima-gruen-flaeche: #E6F1E7;
+  /* Risikoklassen RK 1–4, ohne Einstufung; helle Tabellenflächen */
+  --sima-rk1: #2C7A3D; --sima-rk2: #C9A800; --sima-rk3: #E07000; --sima-rk4: #E00000; --sima-rk0: #8A94A3;
+  --sima-rk1-flaeche: #CFE8D3; --sima-rk2-flaeche: #F3E6A3; --sima-rk3-flaeche: #F8CFA3; --sima-rk4-flaeche: #F3B3B3;
+  /* Flächen, Linien, Text */
+  --sima-grund: #F4F7FB;
+  --sima-karte: #FFFFFF;
+  --sima-eingabe: #FFFFFF;
+  --sima-flaeche-hell: #E8F1F8;
+  --sima-flaeche-zart: #F3F5F7;
+  --sima-zebra: #F3F6FB;
+  --sima-text: #1A1A1A;
+  --sima-text-grau: #4A5566;
+  --sima-linie: #C9D6E6;
+  --sima-pflicht: #C0392B;
+  --sima-pflicht-leer: #E74C3C;
+  /* Schrift: Hausschrift Arial, auf Android ersatzweise Roboto */
+  --sima-schriftart: Arial, Roboto, "Segoe UI", system-ui, sans-serif;
+  --sima-schrift: 17px;          /* Fließtext, Stufe normal */
+  --sima-schrift-klein: 13.5px;  /* Hinweise, Statuszeile */
+  --sima-schrift-h1: 26px;
+  --sima-schrift-h2: 20px;
+  --sima-s12: 12px; --sima-s13: 13px; --sima-s14: 14px; --sima-s15: 15px; --sima-s16: 16px;
+  --sima-s18: 18px; --sima-s19: 19px; --sima-s22: 22px;
+  /* Maße */
+  --sima-kopf-hoehe: 66px;
+  --sima-kopf-linie: 4px;
+  --sima-kopfknopf: 50px;
+  --sima-knopf-hoehe: 52px;
+  --sima-feld-hoehe: 52px;
+  --sima-menue-hoehe: 56px;
+  --sima-touch-min: 44px;
+  --sima-status-hoehe: 30px;
+  --sima-inhalt-breite: 980px;
+  --sima-formular-breite: 760px;
+  /* Abstände, Radien, Schatten */
+  --sima-abstand: 10px;          /* zwischen Knöpfen */
+  --sima-abstand-gross: 16px;    /* Seitenrand, Karte innen */
+  --sima-radius-klein: 6px;      /* Knopf, Feld */
+  --sima-radius: 8px;            /* Karte, Listenzeile */
+  --sima-radius-gross: 10px;     /* Kachel, Dialog */
+  --sima-schatten: 0 6px 20px rgba(0, 0, 0, .25);          /* Meldung */
+  --sima-schatten-dialog: 0 12px 40px rgba(0, 0, 0, .3);
+  --sima-fokus: 3px solid #0070A8;
+}
+/* Schriftstufe „groß“ je Gerät: <html data-sima-schrift="gross">, Faktor 1,15 */
+:root[data-sima-schrift="gross"] {
+  --sima-schrift: 19.6px; --sima-schrift-klein: 15.5px; --sima-schrift-h1: 29.9px; --sima-schrift-h2: 23px;
+  --sima-s12: 13.8px; --sima-s13: 15px; --sima-s14: 16.1px; --sima-s15: 17.3px; --sima-s16: 18.4px;
+  --sima-s18: 20.7px; --sima-s19: 21.9px; --sima-s22: 25.3px;
+}
+
+/* ---------- 2 Grundlage ---------- */
+html:has(> .sima-app) { height: 100%; margin: 0; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.sima-app, .sima-app *, .sima-app *::before, .sima-app *::after { box-sizing: border-box; }
+.sima-app {
+  height: 100%; margin: 0; display: flex; flex-direction: column; background: var(--sima-grund); color: var(--sima-text);
+  font-family: var(--sima-schriftart); font-size: var(--sima-schrift);
+  -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; overscroll-behavior: none;
+}
+:where(.sima-app) :where(button, input, select, textarea) { font: inherit; color: inherit; }
+:where(.sima-app) h1 { font-size: var(--sima-schrift-h1); color: var(--sima-blau-dunkel); margin: 4px 0 6px; }
+:where(.sima-app) h2 { font-size: var(--sima-schrift-h2); color: var(--sima-blau-dunkel); margin: 22px 0 10px; }
+:where(.sima-app) h3 { font-size: var(--sima-schrift); margin: 14px 0 6px; }
+:where(.sima-app) p { line-height: 1.5; margin: 6px 0; }
+:where(.sima-app) [hidden] { display: none !important; }
+:where(.sima-app) :where(button, a, summary, [tabindex]):focus-visible { outline: var(--sima-fokus); outline-offset: 2px; }
+.sima-symbol { width: 24px; height: 24px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sima-ansicht { flex: 1; overflow: auto; padding: 16px 16px 24px; -webkit-overflow-scrolling: touch; }   /* <main>: rollt zwischen Kopfleiste und Statuszeile */
+.sima-inhalt { max-width: var(--sima-inhalt-breite); margin: 0 auto; }                                    /* Inhaltsbreite jeder Seite */
+
+/* ---------- 3 Kopfleiste: Zurück · Logo · zweizeiliger Titel · Übersicht · Speichern · Menü ---------- */
+.sima-kopf {
+  display: flex; align-items: center; gap: 10px; background: var(--sima-karte); border-bottom: var(--sima-kopf-linie) solid var(--sima-blau-dunkel);
+  padding: 6px 10px; min-height: var(--sima-kopf-hoehe); position: sticky; top: 0; z-index: 20;
+}
+.sima-kopf__logo { height: 38px; width: auto; flex: none; }
+.sima-kopf__titel { flex: 1; min-width: 0; line-height: 1.2; padding-left: 6px; border-left: 2px solid var(--sima-linie); margin-left: 2px; }
+.sima-kopf__titel b { display: block; font-weight: 700; color: var(--sima-blau-dunkel); font-size: var(--sima-s18); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sima-kopf__titel small { display: block; font-size: var(--sima-s14); color: var(--sima-text-grau); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sima-kopf__knopf {
+  display: inline-flex; align-items: center; gap: 6px; min-height: var(--sima-kopfknopf); min-width: var(--sima-kopfknopf); justify-content: center; position: relative;
+  border: 0; background: transparent; color: var(--sima-blau-dunkel); border-radius: var(--sima-radius-klein); padding: 0 10px; cursor: pointer; font-weight: 600;
+}
+.sima-kopf__knopf:active { background: var(--sima-flaeche-hell); }
+/* Punkt „ungespeichert“ am Speichern-Knopf, solange Änderungen noch nicht in der Datei stehen */
+.sima-kopf__knopf[data-ungespeichert]::after { content: ""; position: absolute; top: 9px; left: 27px; width: 11px; height: 11px; border-radius: 50%; background: var(--sima-orange); border: 2px solid var(--sima-karte); }
+
+/* ---------- 4 Statuszeile unten ---------- */
+.sima-status {
+  background: var(--sima-karte); border-top: 1px solid var(--sima-linie); font-size: var(--sima-schrift-klein); color: var(--sima-text-grau); padding: 6px 14px;
+  display: flex; gap: 16px; flex-wrap: wrap; min-height: var(--sima-status-hoehe); align-items: center;
+}
+.sima-status b { color: var(--sima-text); }
+.sima-status__ok { color: var(--sima-ampel-gruen); }
+.sima-status__warn { color: var(--sima-gelb-text); }
+.sima-status__rechts { margin-left: auto; }
+.sima-status .sima-symbol { width: 16px; height: 16px; vertical-align: -3px; }
+
+/* ---------- 5 Knöpfe ---------- */
+.sima-knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--sima-knopf-hoehe); padding: 0 18px; border-radius: var(--sima-radius-klein);
+  border: 2px solid var(--sima-blau-dunkel); background: var(--sima-blau-dunkel); color: #fff; font-weight: 700; cursor: pointer; text-decoration: none; user-select: none;
+}                                                                                                   /* Hauptaktion: eine je Ansicht */
+.sima-knopf:active { transform: translateY(1px); }
+.sima-knopf--zweit { background: var(--sima-karte); color: var(--sima-blau-dunkel); }                       /* alle weiteren Aktionen */
+.sima-knopf--erfassen { background: var(--sima-orange); border-color: var(--sima-orange); color: var(--sima-text); }   /* Neu anlegen, Aufnahme */
+.sima-knopf--gefahr { background: var(--sima-karte); border-color: var(--sima-rot); color: var(--sima-rot); }          /* Löschen, Verwerfen, Beenden */
+.sima-knopf--still { background: var(--sima-karte); border-color: transparent; color: var(--sima-blau-dunkel); }      /* Nebenaktion ohne Rahmen */
+.sima-knopf--klein { min-height: var(--sima-touch-min); padding: 0 12px; font-size: var(--sima-s15); }
+.sima-knopf--breit { width: 100%; }
+.sima-knopf[disabled] { opacity: .45; pointer-events: none; }
+.sima-symbolknopf {
+  display: inline-flex; align-items: center; justify-content: center; width: var(--sima-touch-min); height: var(--sima-touch-min); border: 1.5px solid var(--sima-linie);
+  border-radius: var(--sima-radius); background: var(--sima-karte); color: var(--sima-blau-dunkel); margin: 0 2px; cursor: pointer;
+}
+.sima-symbolknopf:disabled { opacity: .3; cursor: default; }
+.sima-symbolknopf svg { width: 22px; height: 22px; }
+.sima-reihe { display: flex; gap: var(--sima-abstand); flex-wrap: wrap; align-items: center; }
+.sima-reihe--rechts { justify-content: flex-end; }
+.sima-luecke { flex: 1; }
+/* Weiter-Leiste am unteren Rand der Ansicht: links zurück, rechts weiter */
+.sima-weiter {
+  position: sticky; bottom: -24px; margin: 18px -16px -24px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: rgba(244, 247, 251, .96); border-top: 1px solid var(--sima-linie); display: flex; gap: var(--sima-abstand); flex-wrap: wrap;
+}
+.sima-weiter .sima-knopf { flex: 1; min-width: 200px; min-height: 60px; font-size: var(--sima-s18); }
+
+/* ---------- 6 Text, Karten, Marken ---------- */
+.sima-einleitung { font-size: var(--sima-s19); color: var(--sima-text-grau); margin-bottom: 22px; }
+.sima-grau { color: var(--sima-text-grau); }
+.sima-klein { font-size: var(--sima-s14); }
+.sima-ziffern { font-variant-numeric: tabular-nums; }
+.sima-karte { background: var(--sima-karte); border: 1px solid var(--sima-linie); border-radius: var(--sima-radius); padding: 16px; }
+.sima-marke { display: inline-flex; align-items: center; gap: 4px; font-size: var(--sima-s13); font-weight: 700; border-radius: 999px; padding: 3px 10px; background: var(--sima-flaeche-hell); color: var(--sima-blau-dunkel); white-space: nowrap; }
+.sima-marke--gelb { background: var(--sima-gelb-flaeche); color: var(--sima-gelb-text); }
+.sima-marke--rot { background: var(--sima-rot-flaeche); color: var(--sima-rot); }
+.sima-marke--gruen { background: var(--sima-gruen-flaeche); color: var(--sima-ampel-gruen); }
+.sima-marke--offen { background: var(--sima-flaeche-zart); color: var(--sima-text-grau); }
+/* Nummernmarke (T01, G01, M01) */
+.sima-nummer {
+  display: inline-grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--sima-blau-dunkel);
+  background: var(--sima-karte); color: var(--sima-blau-dunkel); font-weight: 800; font-size: var(--sima-s18); font-variant-numeric: tabular-nums; position: relative;
+}
+.sima-nummer--klein { width: 38px; height: 38px; font-size: var(--sima-s14); border-width: 2px; }
+.sima-nummer--gross { width: 92px; height: 92px; font-size: 32px; border-width: 4px; }
+.sima-nummer--gross::after { content: ""; position: absolute; left: 100%; top: 50%; width: 26px; border-top: 4px solid var(--sima-blau-dunkel); transform: rotate(-28deg); transform-origin: left center; }
+.sima-taste { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--sima-linie); border-radius: 4px; padding: 0 6px; background: var(--sima-karte); font-weight: 700; font-size: var(--sima-s14); color: var(--sima-blau-dunkel); vertical-align: middle; }
+.sima-taste svg { width: 18px; height: 18px; }
+.sima-leer { text-align: center; padding: 30px 10px; color: var(--sima-text-grau); background: var(--sima-karte); border: 2px dashed var(--sima-linie); border-radius: var(--sima-radius-gross); }
+
+/* ---------- 7 Formular ---------- */
+.sima-formular { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: var(--sima-formular-breite); }
+.sima-feld { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; font-weight: 700; font-size: var(--sima-s15); color: var(--sima-text-grau); }
+.sima-feld__hinweis { font-weight: 400; font-size: var(--sima-schrift-klein); color: var(--sima-text-grau); }
+.sima-eingabe {
+  min-width: 0; width: 100%; min-height: var(--sima-feld-hoehe); border: 2px solid var(--sima-linie); border-radius: var(--sima-radius-klein); padding: 10px 12px;
+  background: var(--sima-eingabe); font-size: var(--sima-s18); color: var(--sima-text);   /* Eingabetext fett wie die Bezeichnung (aus SIMA APE) */
+}
+textarea.sima-eingabe { min-height: 96px; resize: vertical; }
+textarea.sima-eingabe--fliess { min-height: 140px; line-height: 1.45; }
+.sima-eingabe:focus { outline: none; border-color: var(--sima-blau-hell); }
+.sima-zaehler { display: block; text-align: right; }
+.sima-haken { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: var(--sima-s15); color: var(--sima-text); }
+.sima-haken input { width: 26px; height: 26px; flex: none; }
+.sima-spalten2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px; }
+.sima-spalten3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 12px; margin-top: 6px; }
+:where(.sima-app) optgroup { font-weight: 700; }
+.sima-listenkopf { display: flex; gap: var(--sima-abstand); flex-wrap: wrap; align-items: center; margin-bottom: 10px; }   /* über einer Liste: Suche, Filter */
+.sima-suche { flex: 1; min-width: 180px; min-height: var(--sima-feld-hoehe); border: 2px solid var(--sima-linie); border-radius: var(--sima-radius-klein); padding: 0 12px; font-size: var(--sima-schrift); background: var(--sima-eingabe); }
+
+/* ---------- 8 Auswahl: Segment, Chips, Reiter ---------- */
+.sima-segmentfeld { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.sima-segmentfeld__label { font-weight: 700; font-size: var(--sima-s15); color: var(--sima-text-grau); }
+.sima-segment { display: inline-flex; border: 2px solid var(--sima-linie); border-radius: var(--sima-radius); overflow: hidden; background: var(--sima-karte); flex-wrap: wrap; }
+.sima-segment button {
+  min-height: 48px; min-width: 64px; padding: 0 14px; border: 0; border-right: 1px solid var(--sima-linie); background: var(--sima-karte); color: var(--sima-text-grau);
+  font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-size: var(--sima-s14);
+}
+.sima-segment button + button { border-left: 1px solid var(--sima-linie); }
+.sima-segment button:last-of-type { border-right: 0; }
+.sima-segment button[aria-pressed="true"] { background: var(--sima-blau-dunkel); color: #fff; }
+.sima-segment button[data-handlung][aria-pressed="true"] { background: var(--sima-rot); }       /* Antwort, die Handlungsbedarf auslöst */
+.sima-chips { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.sima-chip { border: 1px solid var(--sima-linie); background: var(--sima-karte); border-radius: 22px; padding: 6px 14px; min-height: var(--sima-touch-min); font-weight: 600; cursor: pointer; color: var(--sima-blau-dunkel); }
+.sima-chip[aria-pressed="true"] { background: var(--sima-blau-dunkel); border-color: var(--sima-blau-dunkel); color: #fff; }
+.sima-reiterleiste { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 12px; }
+.sima-reiter {
+  display: inline-flex; flex-direction: column; align-items: center; min-width: 58px; min-height: 54px; justify-content: center; border: 2px solid var(--sima-linie);
+  border-radius: var(--sima-radius); background: var(--sima-karte); color: var(--sima-text-grau); cursor: pointer; padding: 4px 8px; font-size: var(--sima-s12);
+}
+.sima-reiter b { font-size: var(--sima-schrift); color: var(--sima-blau-dunkel); }
+.sima-reiter[aria-selected="true"] { border-color: var(--sima-blau-dunkel); background: var(--sima-flaeche-hell); }
+.sima-reiter--erledigt { border-color: var(--sima-ampel-gruen); }
+.sima-reiter--fehlt { border-color: var(--sima-rot); }
+
+/* ---------- 9 Startseite und Kacheln ---------- */
+.sima-kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px; }
+.sima-kachel {
+  display: flex; align-items: center; gap: 18px; min-height: 120px; padding: 18px 22px; border-radius: var(--sima-radius-gross); border: 2px solid var(--sima-blau-dunkel);
+  background: var(--sima-karte); color: var(--sima-blau-dunkel); font-size: var(--sima-s22); font-weight: 800; cursor: pointer; text-align: left;
+}
+.sima-kachel--haupt { background: var(--sima-blau-dunkel); color: #fff; }
+.sima-kachel__symbol { width: 44px; height: 44px; flex: 0 0 auto; }
+.sima-kachel__titel { min-width: 0; overflow-wrap: break-word; hyphens: auto; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.2; }
+.sima-kachel__text { display: block; font-size: var(--sima-s15); font-weight: 400; opacity: .85; margin-top: 4px; }
+.sima-werkzeuge { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: var(--sima-abstand); margin-top: 22px; }
+/* Übersichtskacheln der geöffneten Datei */
+.sima-bereiche { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; }
+.sima-bereich {
+  display: flex; align-items: center; gap: 14px; min-height: 88px; padding: 12px 16px; border-radius: var(--sima-radius-gross); border: 2px solid var(--sima-linie);
+  background: var(--sima-karte); color: var(--sima-text); font-size: var(--sima-schrift); font-weight: 800; text-align: left; cursor: pointer;
+}
+.sima-bereich:active { background: var(--sima-flaeche-hell); }
+.sima-bereich__symbol { width: 34px; height: 34px; color: var(--sima-blau-dunkel); }
+.sima-bereich__titel { flex: 1; min-width: 0; }
+.sima-bereich__text { display: block; font-size: var(--sima-schrift-klein); font-weight: 400; color: var(--sima-text-grau); margin-top: 3px; }
+
+/* ---------- 10 Listen ---------- */
+.sima-liste { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.sima-zeile { display: flex; align-items: center; gap: 12px; background: var(--sima-karte); border: 1px solid var(--sima-linie); border-radius: var(--sima-radius); padding: 10px 12px; }
+.sima-zeile__text { flex: 1; min-width: 0; }
+.sima-zeile__titel { display: block; overflow-wrap: anywhere; font-weight: 700; font-size: var(--sima-schrift); }
+.sima-zeile__zusatz { display: block; overflow-wrap: anywhere; font-size: var(--sima-schrift-klein); color: var(--sima-text-grau); margin-top: 3px; line-height: 1.4; }
+.sima-klickbar { cursor: pointer; }
+.sima-klickbar:hover { background: var(--sima-flaeche-zart); }
+/* Karte mit Randstreifen (Frage, Prüfpunkt) */
+.sima-karten { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.sima-streifen { background: var(--sima-karte); border: 1px solid var(--sima-linie); border-left: 6px solid var(--sima-linie); border-radius: var(--sima-radius); padding: 12px 14px; }
+.sima-streifen--kritisch { border-left-color: var(--sima-rot); }
+.sima-streifen--auto { background: #F7FAFD; }
+.sima-streifen__kopf { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
+.sima-streifen__titel { flex: 1; min-width: 200px; font-weight: 700; font-size: var(--sima-schrift); line-height: 1.35; }
+
+/* ---------- 11 Schritte, Abschnitte, Detailkopf ---------- */
+.sima-detailkopf { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 10px; }
+.sima-detailkopf__name { font-size: var(--sima-s22); font-weight: 800; color: var(--sima-blau-dunkel); }
+.sima-schritte { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 14px; }
+.sima-schritt {
+  display: inline-flex; align-items: center; gap: 6px; font-size: var(--sima-s14); font-weight: 600; color: var(--sima-text-grau); background: var(--sima-karte);
+  border: 1px solid var(--sima-linie); border-radius: 999px; padding: 4px 12px 4px 4px;
+}
+.sima-schritt b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--sima-linie); color: #fff; }
+.sima-schritt--erledigt b { background: var(--sima-ampel-gruen); }
+.sima-schritt[aria-current="step"] b { background: var(--sima-orange); color: var(--sima-text); }
+button.sima-schritt { min-height: var(--sima-touch-min); cursor: pointer; }
+/* Abschnitt mit Kopfzeile; klappbar über data-zu (▾ offen, ▸ zu) */
+.sima-abschnitt { background: var(--sima-karte); border: 1px solid var(--sima-linie); border-radius: var(--sima-radius); padding: 14px; margin-top: 14px; }
+.sima-abschnitt__kopf { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.sima-abschnitt__kopf h2 { margin: 0; flex: 1; }
+.sima-abschnitt__titel {
+  flex: 1 1 12em; min-width: 0; min-height: var(--sima-touch-min); display: flex; align-items: center; gap: 6px; border: 0; background: none; padding: 0; text-align: left;
+  font-size: var(--sima-schrift-h2); font-weight: 700; color: var(--sima-blau-dunkel); cursor: pointer; user-select: none;
+}
+.sima-abschnitt__titel::before, .sima-klappkopf::before { content: "▾"; display: inline-block; width: 1.1em; color: var(--sima-blau-dunkel); font-size: .9em; }
+.sima-abschnitt[data-zu] .sima-abschnitt__titel::before, .sima-klappkopf[data-zu]::before { content: "▸"; }
+.sima-abschnitt[data-zu] .sima-abschnitt__inhalt, .sima-klappkopf[data-zu] + .sima-klappinhalt { display: none; }
+.sima-abschnitt[data-zu] .sima-abschnitt__kopf { margin-bottom: 0; }
+/* dasselbe für eine Zwischenüberschrift innerhalb einer Karte (Einstellungen) */
+.sima-klappkopf { cursor: pointer; user-select: none; }
+.sima-klappinhalt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+
+/* ---------- 12 Tabellen ---------- */
+.sima-tabelle-huelle { overflow: auto; background: var(--sima-karte); border: 1px solid var(--sima-linie); border-radius: var(--sima-radius); }
+.sima-tabelle { width: 100%; min-width: 720px; border-collapse: collapse; background: var(--sima-karte); font-size: var(--sima-s14); }
+.sima-tabelle th, .sima-tabelle td { border: 1px solid var(--sima-linie); padding: 6px 8px; text-align: left; vertical-align: top; }
+.sima-tabelle th { background: var(--sima-flaeche-hell); color: var(--sima-blau-dunkel); font-size: var(--sima-s14); position: sticky; top: 0; }
+.sima-tabelle td { font-size: var(--sima-s15); }
+.sima-tabelle tr:nth-child(even) td { background: var(--sima-zebra); }
+.sima-tabelle td.sima-zahl { text-align: right; font-variant-numeric: tabular-nums; }
+.sima-tabelle tr.sima-treffer td { background: var(--sima-flaeche-hell); font-weight: 700; }
+.sima-tabelle td.sima-treffer { outline: 3px solid var(--sima-blau-dunkel); outline-offset: -3px; }
+
+/* ---------- 13 Dialog und Menü ---------- */
+.sima-overlay { position: fixed; inset: 0; background: rgba(10, 25, 45, .55); display: none; align-items: center; justify-content: center; z-index: 70; padding: 16px; }
+.sima-overlay[data-offen] { display: flex; }
+.sima-dialog {
+  background: var(--sima-karte); color: var(--sima-text); border: 0; border-radius: var(--sima-radius-gross); padding: 0; max-width: 640px; width: 100%;
+  max-height: calc(100vh - 32px); overflow: auto; box-shadow: var(--sima-schatten-dialog); border-top: 6px solid var(--sima-blau-dunkel); font-family: var(--sima-schriftart);
+}
+.sima-dialog--breit { max-width: 960px; }
+dialog.sima-dialog { width: min(640px, calc(100vw - 32px)); }
+dialog.sima-dialog.sima-dialog--breit { width: min(960px, calc(100vw - 32px)); }
+dialog.sima-dialog::backdrop { background: rgba(10, 25, 45, .55); }
+.sima-dialog__kopf { display: flex; align-items: center; gap: 10px; padding: 14px 16px 4px; }
+.sima-dialog__kopf h2 { margin: 0; flex: 1; font-size: var(--sima-schrift-h2); color: var(--sima-blau-dunkel); }
+.sima-dialog__inhalt { padding: 8px 16px 12px; }
+.sima-dialog__knoepfe { display: flex; gap: var(--sima-abstand); flex-wrap: wrap; justify-content: flex-end; padding: 12px 16px 16px; border-top: 1px solid var(--sima-linie); }   /* Abbrechen links, Aktion rechts */
+.sima-menue { display: grid; }
+.sima-menue button {
+  display: flex; align-items: center; gap: 14px; min-height: var(--sima-menue-hoehe); border: 0; border-top: 1px solid var(--sima-linie); background: var(--sima-karte);
+  text-align: left; padding: 0 18px; font-size: var(--sima-schrift); font-weight: 600; color: var(--sima-text); cursor: pointer;
+}
+.sima-menue button svg { color: var(--sima-blau-dunkel); }
+.sima-menue button[data-gefahr], .sima-menue button[data-gefahr] svg { color: var(--sima-rot); }
+.sima-menue button:active, .sima-menue button[aria-current="true"] { background: var(--sima-flaeche-hell); }
+.sima-menue button small { display: block; font-size: var(--sima-s13); font-weight: 400; color: var(--sima-text-grau); }
+
+/* ---------- 14 Meldung (Toast), Fortschritt ---------- */
+.sima-meldungen { position: fixed; left: 50%; bottom: 58px; transform: translateX(-50%); z-index: 80; display: grid; gap: 8px; width: min(92vw, 560px); pointer-events: none; }
+.sima-toast { background: var(--sima-text); color: #fff; border-radius: var(--sima-radius); padding: 12px 16px; font-weight: 600; box-shadow: var(--sima-schatten); pointer-events: auto; border-left: 6px solid var(--sima-ampel-gruen); }
+.sima-toast--warn { border-left-color: var(--sima-orange); }
+.sima-toast--fehler { border-left-color: var(--sima-rot); }
+.sima-warten {
+  position: fixed; inset: 0; background: rgba(255, 255, 255, .82); z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; font-weight: 700; color: var(--sima-blau-dunkel); text-align: center; padding: 20px;
+}
+.sima-kreisel { width: 54px; height: 54px; border-radius: 50%; border: 6px solid var(--sima-flaeche-hell); border-top-color: var(--sima-blau-dunkel); animation: sima-dreh 1s linear infinite; }
+@keyframes sima-dreh { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sima-kreisel { animation-duration: 3s; } }
+.sima-fortschritt { width: min(80vw, 420px); height: 10px; background: var(--sima-flaeche-hell); border-radius: 5px; overflow: hidden; }
+.sima-fortschritt > span { display: block; height: 100%; background: var(--sima-orange); width: 0; }
+/* Erfüllungsgrad (Stand je Rubrik) */
+.sima-grad { display: inline-block; width: 140px; height: 10px; background: rgba(127, 127, 127, .25); border-radius: 5px; overflow: hidden; vertical-align: middle; }
+.sima-grad > span { display: block; height: 100%; }
+.sima-grad--gut > span { background: #2E8B57; }
+.sima-grad--mittel > span { background: #E0A400; }
+.sima-grad--schwach > span { background: #D9534F; }
+
+/* ---------- 15 Hinweisband, Folgezeile, Warum? Wo steht das? ---------- */
+.sima-band { border-left: 6px solid var(--sima-blau-hell); border-radius: var(--sima-radius-klein); padding: 10px 12px; margin-top: 10px; font-size: var(--sima-s14); background: var(--sima-flaeche-hell); }
+.sima-band--ok { background: var(--sima-gruen-flaeche); border-left-color: var(--sima-ampel-gruen); }
+.sima-band--warn { background: var(--sima-gelb-flaeche); border-left-color: var(--sima-orange); }
+.sima-band--fehler { background: var(--sima-rot-flaeche); border-left-color: var(--sima-rot); }
+.sima-folge { font-size: var(--sima-s13); margin-top: 6px; padding: 6px 8px; border-radius: var(--sima-radius-klein); background: var(--sima-flaeche-zart); }   /* zeigt unter der Eingabe, was sie bewirkt */
+.sima-folge--ok { border-left: 4px solid #2E7D32; }
+.sima-folge--warn { border-left: 4px solid #E0A100; }
+.sima-folge--fehler { border-left: 4px solid #C62828; }
+:where(.sima-app) .sima-warum { color: var(--sima-text-grau); margin: 6px 0 8px; line-height: 1.4; }      /* „Warum? … Wo steht das? …“ – immer sichtbar */
+details.sima-warum { border: 1px solid var(--sima-linie); border-radius: var(--sima-radius-klein); background: var(--sima-karte); padding: 0 12px; font-size: var(--sima-s14); }   /* dasselbe zum Aufklappen */
+details.sima-warum > summary { cursor: pointer; min-height: var(--sima-touch-min); display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--sima-blau-dunkel); list-style: none; }
+details.sima-warum > summary::-webkit-details-marker { display: none; }
+details.sima-warum > summary::before { content: "▸"; width: 1.1em; font-size: .9em; }
+details.sima-warum[open] > summary::before { content: "▾"; }
+details.sima-warum > :not(summary) { margin: 0 0 10px; }
+.sima-warum dt { font-weight: 700; margin-top: 6px; }
+.sima-warum dd { margin: 0; }
+.sima-ohne-hilfe .sima-feld__hinweis { display: none; }                                           /* Einstellung „Hilfetexte aus“ */
+
+/* ---------- 16 Pflichtangaben ---------- */
+.sima-pflicht { color: var(--sima-pflicht); font-weight: 700; }
+.sima-eingabe[data-pflicht-leer], [data-pflicht-leer] > .sima-eingabe, .sima-segment[data-pflicht-leer], [data-pflicht-leer] > .sima-segment,
+.sima-knopf[data-pflicht-leer], .sima-haken[data-pflicht-leer] { outline: 2px solid var(--sima-pflicht-leer); outline-offset: 1px; border-radius: 4px; }
+.sima-pflicht-legende { margin: 4px 0 10px; }
+.sima-fehlt { color: #B03A2E; font-size: .92em; }
+
+/* ---------- 17 Risikoklassen ---------- */
+.sima-rk { display: inline-flex; align-items: center; font-weight: 800; font-size: var(--sima-s13); border-radius: 5px; padding: 2px 8px; color: #fff; background: var(--sima-rk0); white-space: nowrap; }
+.sima-rk--1 { background: var(--sima-rk1); }
+.sima-rk--2 { background: var(--sima-rk2); color: var(--sima-text); }
+.sima-rk--3 { background: var(--sima-rk3); }
+.sima-rk--4 { background: var(--sima-rk4); }
+.sima-rk-feld { display: flex; gap: 16px; align-items: center; border: 2px solid var(--sima-linie); border-left-width: 10px; border-radius: var(--sima-radius); padding: 12px 14px; background: var(--sima-karte); margin-bottom: 6px; }
+.sima-rk-feld__wert { font-size: 30px; font-weight: 900; color: var(--sima-blau-dunkel); min-width: 92px; }
+.sima-rk-feld--1 { border-color: var(--sima-rk1); } .sima-rk-feld--1 .sima-rk-feld__wert { color: var(--sima-rk1); }
+.sima-rk-feld--2 { border-color: var(--sima-rk2); } .sima-rk-feld--2 .sima-rk-feld__wert { color: #A08600; }
+.sima-rk-feld--3 { border-color: var(--sima-rk3); } .sima-rk-feld--3 .sima-rk-feld__wert { color: var(--sima-rk3); }
+.sima-rk-feld--4 { border-color: var(--sima-rk4); } .sima-rk-feld--4 .sima-rk-feld__wert { color: var(--sima-rk4); }
+.sima-tabelle .sima-rk-zelle { font-weight: 700; text-align: center; }
+.sima-tabelle tr .sima-rk-zelle.sima-rk-zelle--1 { background: var(--sima-rk1-flaeche); }
+.sima-tabelle tr .sima-rk-zelle.sima-rk-zelle--2 { background: var(--sima-rk2-flaeche); }
+.sima-tabelle tr .sima-rk-zelle.sima-rk-zelle--3 { background: var(--sima-rk3-flaeche); }
+.sima-tabelle tr .sima-rk-zelle.sima-rk-zelle--4 { background: var(--sima-rk4-flaeche); }
+
+/* ---------- 18 Hilfe ---------- */
+.sima-hilfe h2 { border-bottom: 2px solid var(--sima-flaeche-hell); padding-bottom: 4px; }
+.sima-hilfe li { margin: 6px 0; line-height: 1.45; }
+
+/* ---------- 19 Umbruchpunkte: Handy ≤ 620 px · Tablet 621–900 px · PC > 900 px (Fensterbreite) ---------- */
+@media (max-width: 900px) {
+  .sima-segment .sima-nur-pc { display: none; }
+  .sima-kopf__knopf span { display: none; }               /* Knöpfe der Kopfleiste nur mit Symbol: Platz für den Titel am Tablet hoch */
+}
+@media (max-width: 620px) {
+  .sima-kopf__logo { height: 30px; margin-right: auto; }
+  .sima-rk-feld__wert { font-size: 24px; min-width: 70px; }
+  .sima-bereich { min-height: 70px; }
+  /* Kopfleiste zweizeilig: oben Knöpfe und Logo, darunter der Titel in voller Breite */
+  .sima-kopf { flex-wrap: wrap; row-gap: 2px; }
+  .sima-kopf__titel { order: 9; flex: 0 0 100%; border-left: 0; margin-left: 0; padding: 0 4px 2px; }
+  /* Statuszeile einzeilig, seitlich wischbar */
+  .sima-status { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .sima-status::-webkit-scrollbar { display: none; }
+  /* Listenzeile: Aktionsknopf unter dem Text */
+  .sima-zeile { flex-wrap: wrap; }
+  .sima-zeile__text { flex: 1 1 60%; }
+  .sima-zeile > .sima-knopf { flex: 1 1 100%; }
+  /* Tabelle als Karten: class="sima-tabelle sima-tabelle--karten", jede Zelle mit data-label="Spaltentitel" */
+  .sima-tabelle--karten { min-width: 0; border: 0; background: transparent; }
+  .sima-tabelle--karten thead { display: none; }
+  .sima-tabelle--karten tr { display: block; background: var(--sima-karte); border: 1px solid var(--sima-linie); border-radius: var(--sima-radius); margin-bottom: 8px; padding: 6px 10px; }
+  .sima-tabelle.sima-tabelle--karten tr td { display: grid; grid-template-columns: minmax(90px, 38%) 1fr; gap: 8px; border: 0; border-top: 1px solid var(--sima-linie); padding: 6px 0; background: transparent !important; text-align: left; }
+  .sima-tabelle--karten tr td:first-child { border-top: 0; }
+  .sima-tabelle--karten td::before { content: attr(data-label); font-weight: 700; color: var(--sima-text-grau); font-size: var(--sima-s13); }
+}
+@media (max-width: 360px) {                               /* schmale Handys (320 px): Kopfleiste bleibt zweizeilig */
+  .sima-kopf { gap: 4px; padding: 6px; }
+  .sima-kopf__knopf { min-width: var(--sima-touch-min); padding: 0 6px; }
+  .sima-kopf__logo { height: 26px; }
+  .sima-ansicht { padding: 12px 12px 24px; }
+  .sima-weiter { margin: 18px -12px -24px; padding-left: 12px; padding-right: 12px; }
+}
+@media print { .sima-kopf, .sima-status, .sima-meldungen, .sima-weiter { display: none; } .sima-app { background: #fff; display: block; height: auto; } .sima-ansicht { overflow: visible; } }
